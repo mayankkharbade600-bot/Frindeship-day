@@ -1,0 +1,2800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Little Universe ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   RESET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050207;
+    color: #fff5fb;
+    font-family: "DM Sans", sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+}
+
+.serif {
+    font-family: "Playfair Display", serif;
+}
+
+
+/* =====================================
+   BACKGROUND
+===================================== */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -20;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(255, 45, 150, 0.14),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(132, 70, 255, 0.14),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 50% 80%,
+            rgba(245, 70, 165, 0.08),
+            transparent 30%
+        ),
+        #050207;
+}
+
+
+/* =====================================
+   STARS
+===================================== */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -15;
+
+    opacity: .7;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle, #ffffff 1px, transparent 1.5px),
+        radial-gradient(circle, #ffcce5 1px, transparent 1.5px),
+        radial-gradient(circle, #d5c8ff 1px, transparent 1.5px);
+
+    background-size:
+        180px 180px,
+        250px 250px,
+        310px 310px;
+
+    background-position:
+        10px 30px,
+        80px 100px,
+        150px 50px;
+
+    animation: starMove 15s linear infinite;
+}
+
+@keyframes starMove {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-80px);
+    }
+}
+
+
+/* =====================================
+   CURSOR GLOW
+===================================== */
+
+.cursor-glow {
+    position: fixed;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    z-index: -5;
+
+    transform: translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255, 66, 164, 0.18),
+            rgba(130, 65, 255, 0.08) 40%,
+            transparent 70%
+        );
+
+    filter: blur(20px);
+}
+
+
+/* =====================================
+   FLOATING HEARTS
+===================================== */
+
+.heart {
+    position: fixed;
+
+    color: rgba(255, 183, 220, .55);
+
+    font-size: 20px;
+
+    pointer-events: none;
+
+    z-index: 1;
+
+    text-shadow:
+        0 0 20px rgba(255, 75, 170, .9);
+
+    animation:
+        heartFloat 7s ease-in-out infinite;
+}
+
+.heart1 {
+    top: 22%;
+    left: 8%;
+}
+
+.heart2 {
+    top: 30%;
+    right: 10%;
+
+    animation-delay: -2s;
+}
+
+.heart3 {
+    bottom: 20%;
+    left: 15%;
+
+    animation-delay: -4s;
+}
+
+@keyframes heartFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(-8deg);
+
+        opacity: .3;
+    }
+
+    50% {
+        transform:
+            translateY(-25px)
+            rotate(8deg);
+
+        opacity: 1;
+    }
+}
+
+
+/* =====================================
+   INTRO / LOADING SCREEN
+===================================== */
+
+.intro {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    z-index: 999999;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    /* IMPORTANT:
+       Completely opaque background.
+       Nothing behind will show.
+    */
+
+    background: #030105;
+
+    overflow: hidden;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+
+/* Luxury pink glow */
+
+.intro::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -20%;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 45%,
+            rgba(120, 20, 80, .30),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(255, 40, 150, .08),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 80% 20%,
+            rgba(120, 60, 255, .08),
+            transparent 25%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Intro stars */
+
+.intro::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+
+        radial-gradient(
+            circle,
+            rgba(255,255,255,.75) 1px,
+            transparent 1.5px
+        ),
+
+        radial-gradient(
+            circle,
+            rgba(255,190,220,.55) 1px,
+            transparent 1.5px
+        );
+
+    background-size:
+        180px 180px,
+        260px 260px;
+
+    background-position:
+        20px 40px,
+        100px 120px;
+
+    opacity: .25;
+
+    animation:
+        introStars 8s linear infinite;
+
+    pointer-events: none;
+}
+
+@keyframes introStars {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-80px);
+    }
+}
+
+
+/* Intro disappears */
+
+.intro.hide {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* Intro content */
+
+.intro-content {
+
+    position: relative;
+
+    z-index: 10;
+
+    max-width: 750px;
+
+    text-align: center;
+
+    animation:
+        introContent 1.3s ease;
+}
+
+@keyframes introContent {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(.97);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* Intro heart */
+
+.intro-heart {
+
+    width: 60px;
+    height: 60px;
+
+    margin:
+        0 auto 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(255, 200, 230, .4);
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255, 90, 175, .5),
+            transparent 70%
+        );
+
+    box-shadow:
+        0 0 40px
+        rgba(255, 60, 160, .6);
+
+    font-size: 23px;
+
+    animation:
+        heartbeat 2.5s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    20% {
+        transform: scale(1.15);
+    }
+
+    40% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.08);
+    }
+}
+
+.intro-title {
+
+    font-size:
+        clamp(28px, 5vw, 55px);
+
+    line-height: 1.2;
+}
+
+.intro-subtitle {
+
+    margin-top: 18px;
+
+    font-size:
+        clamp(18px, 3vw, 30px);
+
+    color:
+        rgba(255, 222, 238, .75);
+}
+
+
+/* =====================================
+   BUTTON
+===================================== */
+
+.glow-button {
+
+    position: relative;
+
+    border:
+        1px solid
+        rgba(255, 218, 238, .3);
+
+    color: white;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(255, 77, 165, .4),
+            rgba(116, 51, 165, .35)
+        );
+
+    border-radius: 50px;
+
+    padding:
+        15px 28px;
+
+    cursor: pointer;
+
+    margin-top: 35px;
+
+    box-shadow:
+
+        0 15px 50px
+        rgba(225, 45, 145, .3),
+
+        inset 0 1px 0
+        rgba(255,255,255,.15);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        filter .3s ease;
+}
+
+.glow-button:hover {
+
+    transform:
+        translateY(-5px);
+
+    filter:
+        brightness(1.12);
+
+    box-shadow:
+
+        0 20px 60px
+        rgba(225, 45, 145, .5);
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    padding:
+        25px 6%;
+
+    z-index: 20;
+}
+
+.header-inner {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+.header-logo {
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    text-transform:
+        uppercase;
+
+    color:
+        rgba(255, 218, 238, .7);
+}
+
+.header-heart {
+
+    font-size: 24px;
+
+    color: #f6a6cf;
+}
+
+
+/* =====================================
+   HERO
+===================================== */
+
+.hero {
+
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding:
+        120px 25px 80px;
+
+    overflow: hidden;
+
+    border-bottom:
+        1px solid
+        rgba(255, 210, 235, .08);
+}
+
+.hero-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    opacity: .27;
+
+    transform:
+        scale(1.05);
+
+    animation:
+        heroZoom 18s
+        ease-in-out
+        infinite alternate;
+}
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(4, 1, 6, .96),
+            rgba(26, 5, 29, .55),
+            rgba(4, 1, 6, .94)
+        );
+}
+
+@keyframes heroZoom {
+
+    from {
+        transform: scale(1.05);
+    }
+
+    to {
+        transform: scale(1.15);
+    }
+}
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    max-width: 900px;
+
+    text-align: center;
+
+    animation:
+        heroContent 1.5s ease;
+}
+
+@keyframes heroContent {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+}
+
+.hero-label {
+
+    font-size: 12px;
+
+    letter-spacing: 5px;
+
+    text-transform:
+        uppercase;
+
+    color:
+        #f6a6cf;
+}
+
+.hero-title {
+
+    margin-top: 20px;
+
+    font-size:
+        clamp(50px, 8vw, 100px);
+
+    line-height: 1.02;
+
+    font-weight: 500;
+
+    text-shadow:
+        0 0 40px
+        rgba(255, 91, 171, .13);
+}
+
+.hero-description {
+
+    max-width: 650px;
+
+    margin:
+        30px auto 0;
+
+    font-size: 17px;
+
+    line-height: 1.9;
+
+    color:
+        rgba(255, 235, 246, .7);
+}
+
+.scroll {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    color:
+        rgba(255, 220, 238, .5);
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    text-transform:
+        uppercase;
+
+    animation:
+        scrollFloat 2s infinite;
+}
+
+.scroll span {
+
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 20px;
+}
+
+@keyframes scrollFloat {
+
+    0%,
+    100% {
+        transform:
+            translate(-50%, 0);
+    }
+
+    50% {
+        transform:
+            translate(-50%, 8px);
+    }
+}
+
+
+/* =====================================
+   SECTIONS
+===================================== */
+
+.section {
+
+    padding:
+        120px 25px;
+}
+
+.container {
+
+    max-width: 1150px;
+
+    margin: auto;
+}
+
+.section-kicker {
+
+    text-align: center;
+
+    color:
+        #f6a6cf;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    text-transform:
+        uppercase;
+}
+
+.section-title {
+
+    margin-top: 18px;
+
+    text-align: center;
+
+    font-size:
+        clamp(40px, 6vw, 70px);
+
+    line-height: 1.1;
+}
+
+
+/* =====================================
+   ENVELOPE
+===================================== */
+
+.envelope-container {
+
+    max-width: 750px;
+
+    margin:
+        55px auto 0;
+}
+
+.envelope {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 300px;
+
+    border-radius: 25px;
+
+    border:
+        1px solid
+        rgba(255, 200, 230, .2);
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(108, 27, 80, .8),
+            rgba(22, 6, 29, .95)
+        );
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+
+        0 30px 80px
+        rgba(0,0,0,.45),
+
+        0 0 60px
+        rgba(230,55,155,.1);
+}
+
+.envelope::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            transparent 49.5%,
+            rgba(255,200,230,.1) 50%,
+            transparent 50.5%
+        );
+}
+
+.flap {
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 58%;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #6d2055,
+            #260d31
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            50% 100%
+        );
+
+    transform-origin:
+        top;
+
+    transition:
+        transform 1s ease;
+}
+
+.seal {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle at 30% 20%,
+            #ffb9dc,
+            #b32974 55%,
+            #4d103e
+        );
+
+    box-shadow:
+        0 0 35px
+        rgba(255,75,165,.65);
+
+    font-size: 23px;
+
+    transition:
+        opacity .4s ease;
+}
+
+.envelope-text {
+
+    position: absolute;
+
+    bottom: 35px;
+
+    left: 0;
+
+    width: 100%;
+
+    text-align: center;
+
+    z-index: 5;
+}
+
+.envelope-text h3 {
+
+    font-size: 28px;
+}
+
+.envelope-text p {
+
+    margin-top: 10px;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    text-transform:
+        uppercase;
+
+    color:
+        rgba(255,220,238,.55);
+}
+
+.envelope.open .flap {
+
+    transform:
+        rotateX(180deg);
+}
+
+.envelope.open .seal {
+
+    opacity: 0;
+}
+
+
+/* =====================================
+   LETTER
+===================================== */
+
+.letter {
+
+    max-height: 0;
+
+    opacity: 0;
+
+    overflow: hidden;
+
+    transform:
+        translateY(-40px);
+
+    transition:
+        max-height 1.5s ease,
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.letter.show {
+
+    max-height: 1000px;
+
+    margin-top: 35px;
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+.letter-card {
+
+    position: relative;
+
+    padding:
+        clamp(30px, 6vw, 70px);
+
+    border-radius: 25px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.07),
+            rgba(255,255,255,.025)
+        );
+
+    border:
+        1px solid
+        rgba(255,210,235,.17);
+
+    backdrop-filter:
+        blur(18px);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.3);
+}
+
+.letter-card::after {
+
+    content: "♡";
+
+    position: absolute;
+
+    right: 20px;
+
+    top: -30px;
+
+    font-family:
+        "Playfair Display",
+        serif;
+
+    font-size: 160px;
+
+    color:
+        rgba(255,210,235,.04);
+}
+
+.letter-card h2 {
+
+    font-size:
+        clamp(35px, 5vw, 60px);
+}
+
+.letter-message {
+
+    margin-top: 30px;
+
+    font-size: 17px;
+
+    line-height: 2;
+
+    color:
+        rgba(255,236,247,.75);
+
+    white-space:
+        pre-line;
+}
+
+.signature {
+
+    margin-top: 40px;
+
+    text-align: right;
+
+    font-size: 26px;
+
+    color:
+        #f6a6cf;
+}
+
+
+/* =====================================
+   TIMELINE
+===================================== */
+
+.timeline {
+
+    position: relative;
+
+    max-width: 1050px;
+
+    margin:
+        70px auto 0;
+}
+
+.timeline::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    bottom: 0;
+
+    left: 50%;
+
+    width: 1px;
+
+    background:
+
+        linear-gradient(
+            transparent,
+            rgba(255,180,220,.45),
+            transparent
+        );
+}
+
+.memory {
+
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 80px;
+
+    align-items: center;
+
+    margin:
+        100px 0;
+}
+
+.memory:nth-child(even)
+.memory-text {
+
+    order: 2;
+}
+
+.memory:nth-child(even)
+.memory-image {
+
+    order: 1;
+}
+
+.memory-dot {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 15px;
+    height: 15px;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        #ffb4d9;
+
+    box-shadow:
+
+        0 0 0 8px
+        rgba(246,109,181,.08),
+
+        0 0 25px
+        rgba(255,97,179,.8);
+}
+
+.memory-text {
+
+    opacity: 0;
+
+    transform:
+        translateY(40px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.memory.visible
+.memory-text {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+.memory-number {
+
+    color:
+        #f6a6cf;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+}
+
+.memory-title {
+
+    margin-top: 15px;
+
+    font-size:
+        clamp(30px, 4vw, 50px);
+
+    line-height: 1.1;
+}
+
+.memory-description {
+
+    margin-top: 20px;
+
+    line-height: 1.9;
+
+    color:
+        rgba(255,232,245,.65);
+}
+
+.memory-image {
+
+    height: 400px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 25px;
+
+    border:
+        1px solid
+        rgba(255,210,235,.17);
+
+    opacity: 0;
+
+    transform:
+        translateY(40px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.memory.visible
+.memory-image {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+.memory-image img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 1s ease;
+}
+
+.memory-image:hover img {
+
+    transform:
+        scale(1.08);
+}
+
+.memory-image::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(60,5,40,.15),
+            rgba(3,1,8,.5)
+        );
+}
+
+
+/* =====================================
+   BUBBLES
+===================================== */
+
+.bubble-area {
+
+    min-height: 450px;
+
+    display: flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+    max-width: 900px;
+
+    margin:
+        50px auto 0;
+}
+
+.bubble {
+
+    padding:
+        16px 23px;
+
+    border-radius: 50px;
+
+    border:
+        1px solid
+        rgba(255,210,235,.2);
+
+    background:
+        rgba(110,30,85,.25);
+
+    backdrop-filter:
+        blur(15px);
+
+    box-shadow:
+        0 15px 50px
+        rgba(0,0,0,.25);
+
+    animation:
+        bubbleFloat 6s
+        ease-in-out
+        infinite;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease;
+}
+
+.bubble:hover {
+
+    transform:
+        translateY(-8px)
+        scale(1.04);
+
+    border-color:
+        rgba(255,190,225,.6);
+}
+
+.bubble:nth-child(2) {
+    animation-delay: -2s;
+}
+
+.bubble:nth-child(3) {
+    animation-delay: -4s;
+}
+
+.bubble:nth-child(4) {
+    animation-delay: -1s;
+}
+
+.bubble:nth-child(5) {
+    animation-delay: -3s;
+}
+
+.bubble:nth-child(6) {
+    animation-delay: -5s;
+}
+
+@keyframes bubbleFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateY(-14px);
+    }
+}
+
+
+/* =====================================
+   FINAL SECTION
+===================================== */
+
+.final {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    text-align: center;
+
+    padding:
+        100px 25px;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(100,20,75,.35),
+            transparent 38%
+        );
+}
+
+.final-content {
+
+    max-width: 800px;
+}
+
+.final-heart {
+
+    width: 65px;
+    height: 65px;
+
+    margin:
+        0 auto 35px;
+
+    display: flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(255,100,180,.35),
+            transparent 70%
+        );
+
+    box-shadow:
+        0 0 45px
+        rgba(255,70,170,.5);
+
+    font-size: 25px;
+
+    animation:
+        heartbeat 2.5s infinite;
+}
+
+.final-small {
+
+    font-size: 23px;
+
+    color:
+        rgba(255,220,238,.7);
+}
+
+.final-title {
+
+    margin-top: 25px;
+
+    font-size:
+        clamp(45px,7vw,90px);
+
+    line-height: 1.05;
+}
+
+.final-message {
+
+    margin-top: 30px;
+
+    line-height: 1.9;
+
+    font-size: 18px;
+
+    color:
+        rgba(255,235,247,.68);
+}
+
+
+/* =====================================
+   MODAL
+===================================== */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    padding: 25px;
+
+    background:
+        rgba(2,1,4,.82);
+
+    backdrop-filter:
+        blur(12px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity .5s ease,
+        visibility .5s ease;
+}
+
+.modal.show {
+
+    opacity: 1;
+
+    visibility: visible;
+}
+
+.modal-card {
+
+    position: relative;
+
+    width:
+        min(700px, 100%);
+
+    padding:
+        clamp(35px,7vw,75px);
+
+    border-radius: 28px;
+
+    text-align: center;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(80,20,65,.85),
+            rgba(15,5,20,.95)
+        );
+
+    border:
+        1px solid
+        rgba(255,205,232,.2);
+
+    box-shadow:
+        0 40px 100px
+        rgba(0,0,0,.6);
+
+    transform:
+        scale(.9)
+        translateY(30px);
+
+    transition:
+        transform .6s ease;
+}
+
+.modal.show .modal-card {
+
+    transform:
+        scale(1)
+        translateY(0);
+}
+
+.close {
+
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    width: 40px;
+    height: 40px;
+
+    border: 0;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.06);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 22px;
+}
+
+.modal-card h2 {
+
+    font-size:
+        clamp(35px,5vw,60px);
+}
+
+.modal-card p {
+
+    margin-top: 25px;
+
+    font-size: 19px;
+
+    line-height: 1.8;
+
+    color:
+        rgba(255,230,245,.75);
+
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+
+    padding: 30px;
+
+    text-align: center;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.08);
+
+    color:
+        rgba(255,210,235,.4);
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    text-transform:
+        uppercase;
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+
+    .section {
+        padding:
+            85px 20px;
+    }
+
+    .hero {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .hero-title {
+        font-size: 53px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .timeline::before {
+        left: 8px;
+    }
+
+    .memory,
+    .memory:nth-child(even) {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+        padding-left: 35px;
+
+        margin:
+            70px 0;
+    }
+
+    .memory:nth-child(even)
+    .memory-text {
+
+        order: 1;
+    }
+
+    .memory:nth-child(even)
+    .memory-image {
+
+        order: 2;
+    }
+
+    .memory-dot {
+
+        left: 8px;
+
+        top: 30px;
+    }
+
+    .memory-image {
+
+        height: 300px;
+    }
+
+    .bubble-area {
+
+        min-height: 350px;
+    }
+
+    .heart {
+
+        display: none;
+    }
+
+    .intro-title {
+
+        font-size: 34px;
+    }
+
+    .intro-subtitle {
+
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     BACKGROUND
+===================================== -->
+
+<div class="background"></div>
+
+<div class="stars"></div>
+
+<div
+    class="cursor-glow"
+    id="cursorGlow">
+</div>
+
+
+<!-- FLOATING HEARTS -->
+
+<div class="heart heart1">♡</div>
+<div class="heart heart2">♡</div>
+<div class="heart heart3">♥</div>
+
+
+<!-- =====================================
+     INTRO SCREEN
+===================================== -->
+
+<div
+    class="intro"
+    id="intro"
+>
+
+    <div class="intro-content">
+
+        <div class="intro-heart">
+            ♥
+        </div>
+
+        <h1 class="intro-title serif">
+
+            A little universe,
+            <br>
+
+            made only for you.
+
+        </h1>
+
+        <p class="intro-subtitle serif">
+
+            For my favorite person. ♡
+
+        </p>
+
+        <button
+            class="glow-button"
+            id="enterButton"
+        >
+
+            Enter Our Story ♡
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header>
+
+    <div class="header-inner">
+
+        <div class="header-logo">
+
+            Our Little Universe
+
+        </div>
+
+        <div class="header-heart">
+
+            ♡
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="hero">
+
+    <!-- YOUR FIRST PHOTO -->
+
+    <img
+        class="hero-image"
+        src="./ASSETSTS/photo1.jpeg"
+        alt="Our memory"
+        onerror="this.style.display='none'"
+    >
+
+    <div class="hero-overlay"></div>
+
+
+    <div class="hero-content">
+
+        <p class="hero-label">
+
+            To My Favorite Person
+
+        </p>
+
+
+        <h1 class="hero-title serif">
+
+            You are my favorite
+            <br>
+
+            part of every day. ♡
+
+        </h1>
+
+
+        <p class="hero-description">
+
+            Some people enter your life
+            and quietly become your
+            whole little universe.
+
+            <br><br>
+
+            And somehow,
+            you became mine.
+
+        </p>
+
+
+        <button
+            class="glow-button"
+            id="heroButton"
+        >
+
+            Open My Heart ♡
+
+        </button>
+
+    </div>
+
+
+    <div class="scroll">
+
+        Scroll to discover
+
+        <span>
+            ↓
+        </span>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     LOVE LETTER
+===================================== -->
+
+<section
+    class="section"
+    id="letterSection"
+>
+
+    <div class="container">
+
+        <p class="section-kicker">
+
+            A letter for you
+
+        </p>
+
+
+        <div class="envelope-container">
+
+            <button
+                class="envelope"
+                id="envelope"
+            >
+
+                <div class="flap"></div>
+
+
+                <div class="seal">
+
+                    ♥
+                    
+                </div>
+
+
+                <div class="envelope-text">
+
+                    <h3 class="serif">
+
+                        To the girl
+                        who means everything
+
+                    </h3>
+
+                    <p>
+
+                        Click to open my heart
+
+                    </p>
+
+                </div>
+
+            </button>
+
+
+            <!-- LETTER -->
+
+            <div
+                class="letter"
+                id="letter"
+            >
+
+                <div class="letter-card">
+
+                    <h2 class="serif">
+
+                        Dear You, ♡
+
+                    </h2>
+
+
+                    <p class="letter-message">
+
+I don't know if words will ever be enough
+to explain what you mean to me.
+
+But if I had to try,
+I would say this:
+
+You are not just my best friend.
+You are not just someone I love.
+
+You are the person I want to tell
+everything to.
+
+The person I want beside me
+when something amazing happens.
+
+The person I look for
+in a crowded room.
+
+The person who somehow makes
+ordinary days feel special.
+
+Thank you for being you.
+
+Thank you for every laugh,
+every conversation,
+every stupid little moment,
+every memory.
+
+And most importantly...
+
+Thank you for being a part
+of my universe. ♡
+
+                    </p>
+
+
+                    <p class="signature serif">
+
+                        Always yours,
+                        <br>
+
+                        Mayank ♡
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     MEMORIES
+===================================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <p class="section-kicker">
+
+            Our memories
+
+        </p>
+
+
+        <h2 class="section-title serif">
+
+            Little moments,
+            <br>
+
+            big feelings.
+
+        </h2>
+
+
+        <div class="timeline">
+
+
+            <!-- MEMORY 1 -->
+
+            <article class="memory">
+
+                <div class="memory-dot"></div>
+
+
+                <div class="memory-text">
+
+                    <p class="memory-number">
+
+                        MEMORY 01
+
+                    </p>
+
+
+                    <h3 class="memory-title serif">
+
+                        The beginning
+
+                    </h3>
+
+
+                    <p class="memory-description">
+
+                        Somewhere between random
+                        conversations, stupid jokes
+                        and countless little moments,
+
+                        you became someone incredibly
+                        important to me.
+
+                    </p>
+
+                </div>
+
+
+                <div class="memory-image">
+
+                    <img
+                        src="./ASSETSTS/photo1.jpeg"
+                        alt="Our first memory"
+                    >
+
+                </div>
+
+            </article>
+
+
+            <!-- MEMORY 2 -->
+
+            <article class="memory">
+
+                <div class="memory-dot"></div>
+
+
+                <div class="memory-text">
+
+                    <p class="memory-number">
+
+                        MEMORY 02
+
+                    </p>
+
+
+                    <h3 class="memory-title serif">
+
+                        The laughter
+
+                    </h3>
+
+
+                    <p class="memory-description">
+
+                        The kind of laughter
+                        where you forget everything
+                        around you.
+
+                        Those silly conversations,
+                        inside jokes and moments
+                        that probably make no sense
+                        to anyone else.
+
+                    </p>
+
+                </div>
+
+
+                <div class="memory-image">
+
+                    <img
+                        src="./ASSETSTS/photo2.jpeg"
+                        alt="Our happy memory"
+                    >
+
+                </div>
+
+            </article>
+
+
+            <!-- MEMORY 3 -->
+
+            <article class="memory">
+
+                <div class="memory-dot"></div>
+
+
+                <div class="memory-text">
+
+                    <p class="memory-number">
+
+                        MEMORY 03
+
+                    </p>
+
+
+                    <h3 class="memory-title serif">
+
+                        And then there was us.
+
+                    </h3>
+
+
+                    <p class="memory-description">
+
+                        Somewhere along the way,
+                        friendship became something deeper.
+
+                        And now, when I imagine
+                        my favorite moments in life,
+
+                        somehow you're there
+                        in almost all of them.
+
+                    </p>
+
+                </div>
+
+
+                <div class="memory-image">
+
+                    <img
+                        src="./ASSETSTS/photo3.jpeg"
+                        alt="Our special memory"
+                    >
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     THINGS I LOVE
+===================================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <p class="section-kicker">
+
+            Things I love about you
+
+        </p>
+
+
+        <h2 class="section-title serif">
+
+            Too many to count. ♡
+
+        </h2>
+
+
+        <div class="bubble-area">
+
+            <div class="bubble">
+
+                Your smile ♡
+
+            </div>
+
+
+            <div class="bubble">
+
+                Your laugh
+
+            </div>
+
+
+            <div class="bubble">
+
+                Your crazy side
+
+            </div>
+
+
+            <div class="bubble">
+
+                Your beautiful heart
+
+            </div>
+
+
+            <div class="bubble">
+
+                Our random talks
+
+            </div>
+
+
+            <div class="bubble">
+
+                Your presence
+
+            </div>
+
+
+            <div class="bubble">
+
+                The way you understand me
+
+            </div>
+
+
+            <div class="bubble">
+
+                Every little thing about you ♡
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FINAL
+===================================== -->
+
+<section class="final">
+
+    <div class="final-content">
+
+
+        <div class="final-heart">
+
+            ♥
+
+        </div>
+
+
+        <p class="final-small serif">
+
+            And if you ever forget...
+
+        </p>
+
+
+        <h2 class="final-title serif">
+
+            You are loved.
+
+        </h2>
+
+
+        <p class="final-message">
+
+            More than these words can explain.
+
+            <br>
+
+            More than this little website
+            can show.
+
+            <br><br>
+
+            Happy Friendship Day,
+            my favorite person. ♡
+
+        </p>
+
+
+        <button
+            class="glow-button"
+            id="surpriseButton"
+        >
+
+            One Last Thing ♡
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    Made with love,
+    for my favorite person ♡
+
+</footer>
+
+
+<!-- =====================================
+     MODAL
+===================================== -->
+
+<div
+    class="modal"
+    id="modal"
+>
+
+    <div class="modal-card">
+
+
+        <button
+            class="close"
+            id="closeModal"
+        >
+
+            ×
+
+        </button>
+
+
+        <div class="intro-heart">
+
+            ♥
+
+        </div>
+
+
+        <h2 class="serif">
+
+            You are my person. ♡
+
+        </h2>
+
+
+        <p>
+
+            No matter how many years pass,
+            how many things change,
+            or how crazy life becomes...
+
+            I hope we always find our way
+            back to these little moments.
+
+            Best friends.
+            Partners in crime.
+            And maybe something even more beautiful.
+
+            <br><br>
+
+            I love you. ♡
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+
+/* =====================================
+   INTRO
+===================================== */
+
+const intro =
+    document.getElementById("intro");
+
+const enterButton =
+    document.getElementById("enterButton");
+
+
+enterButton.addEventListener(
+    "click",
+    () => {
+
+        intro.classList.add("hide");
+
+    }
+);
+
+
+/* =====================================
+   HERO BUTTON
+===================================== */
+
+const heroButton =
+    document.getElementById("heroButton");
+
+
+heroButton.addEventListener(
+    "click",
+    () => {
+
+        document
+            .getElementById("letterSection")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+);
+
+
+/* =====================================
+   ENVELOPE
+===================================== */
+
+const envelope =
+    document.getElementById("envelope");
+
+const letter =
+    document.getElementById("letter");
+
+
+envelope.addEventListener(
+    "click",
+    () => {
+
+        envelope.classList.toggle("open");
+
+        letter.classList.toggle("show");
+
+
+        if (
+            letter.classList.contains("show")
+        ) {
+
+            setTimeout(
+                () => {
+
+                    letter.scrollIntoView({
+                        behavior: "smooth",
+                        block: "center"
+                    });
+
+                },
+                600
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   MEMORY SCROLL ANIMATION
+===================================== */
+
+const memories =
+    document.querySelectorAll(".memory");
+
+
+const observer =
+    new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach(
+                (entry) => {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        entry.target
+                            .classList
+                            .add("visible");
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold: .25
+        }
+    );
+
+
+memories.forEach(
+    (memory) => {
+
+        observer.observe(memory);
+
+    }
+);
+
+
+/* =====================================
+   CURSOR GLOW
+===================================== */
+
+const cursorGlow =
+    document.getElementById(
+        "cursorGlow"
+    );
+
+
+document.addEventListener(
+    "mousemove",
+    (event) => {
+
+        cursorGlow.style.left =
+            event.clientX + "px";
+
+        cursorGlow.style.top =
+            event.clientY + "px";
+
+    }
+);
+
+
+/* =====================================
+   MODAL
+===================================== */
+
+const modal =
+    document.getElementById("modal");
+
+const surpriseButton =
+    document.getElementById(
+        "surpriseButton"
+    );
+
+const closeModal =
+    document.getElementById(
+        "closeModal"
+    );
+
+
+surpriseButton.addEventListener(
+    "click",
+    () => {
+
+        modal.classList.add("show");
+
+        document.body.style.overflow =
+            "hidden";
+
+    }
+);
+
+
+closeModal.addEventListener(
+    "click",
+    () => {
+
+        modal.classList.remove("show");
+
+        document.body.style.overflow =
+            "";
+
+    }
+);
+
+
+modal.addEventListener(
+    "click",
+    (event) => {
+
+        if (
+            event.target === modal
+        ) {
+
+            modal.classList.remove(
+                "show"
+            );
+
+            document.body.style.overflow =
+                "";
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   ESC KEY
+===================================== */
+
+document.addEventListener(
+    "keydown",
+    (event) => {
+
+        if (
+            event.key === "Escape" &&
+            modal.classList.contains("show")
+        ) {
+
+            modal.classList.remove(
+                "show"
+            );
+
+            document.body.style.overflow =
+                "";
+
+        }
+
+    }
+);
+
+
+/* =====================================
+   BUTTON MOUSE EFFECT
+===================================== */
+
+document
+    .querySelectorAll(".glow-button")
+    .forEach(
+        (button) => {
+
+            button.addEventListener(
+                "mousemove",
+                (event) => {
+
+                    const rect =
+                        button.getBoundingClientRect();
+
+
+                    const x =
+                        event.clientX -
+                        rect.left -
+                        rect.width / 2;
+
+
+                    const y =
+                        event.clientY -
+                        rect.top -
+                        rect.height / 2;
+
+
+                    button.style.transform =
+                        `translate(
+                            ${x * .08}px,
+                            ${y * .08}px
+                        )`;
+
+                }
+            );
+
+
+            button.addEventListener(
+                "mouseleave",
+                () => {
+
+                    button.style.transform =
+                        "";
+
+                }
+            );
+
+        }
+    );
+
+
+</script>
+
+</body>
+</html>
